@@ -16,7 +16,9 @@ module tt_um_ho8561_d_flip_flop (
     input  wire       rst_n     // reset_n - low to reset
 );
     wire din = ui_in[0];
+    
     reg q;
+    
     always @(posedge clk or negedge rst_n)
     begin
         if(!rst_n)
@@ -24,6 +26,7 @@ module tt_um_ho8561_d_flip_flop (
         else
             q <= din;
     end
+    
   // All output pins must be assigned. If not used, assign to 0.
     assign uo_out[0] = q;
     assign uo_out[1] = 1'b0;
